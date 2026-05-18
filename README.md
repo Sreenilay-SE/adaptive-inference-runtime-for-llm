@@ -32,22 +32,23 @@ User Prompt → Tokenization → Layer-by-Layer Execution
 ## Setup
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# Start Backend
+uvicorn backend.server:app --reload
 
-# Run the app
-streamlit run app.py
+# Start Frontend (in a new terminal)
+cd frontend
+npm run dev
 ```
 
 ## File Structure
 
-| File | Purpose |
+| Folder | Purpose |
 |------|---------|
-| `app.py` | Streamlit dashboard — UI, controls, layout |
-| `model_runtime.py` | Adaptive inference engine, OpenAI escalation |
-| `entropy.py` | Shannon entropy computation utilities |
-| `visualization.py` | Plotly charts with cyberpunk theme |
-| `profiler_utils.py` | Latency tracking and FLOP estimation |
+| `frontend/` | React + Vite UI dashboard |
+| `backend/` | FastAPI backend and inference engine |
+| `backend/model_runtime.py` | Adaptive inference engine, OpenAI escalation |
+| `backend/entropy.py` | Shannon entropy computation utilities |
+| `backend/profiler_utils.py` | Latency tracking and FLOP estimation |
 
 ## How It Works
 
@@ -67,10 +68,10 @@ streamlit run app.py
 
 ## Tech Stack
 
-- **Frontend**: Streamlit
+- **Frontend**: React, Vite, Recharts, Framer Motion
+- **Backend**: FastAPI, WebSockets
 - **Model**: DistilGPT2 (HuggingFace Transformers)
 - **Compute**: PyTorch
-- **Visualization**: Plotly
 - **Escalation**: OpenAI API
 
 ## License
