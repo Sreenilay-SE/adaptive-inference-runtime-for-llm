@@ -1,0 +1,93 @@
+# App Flow
+
+## Step 1 — User Input
+
+User enters prompt in Streamlit UI.
+
+Examples:
+
+* factual question
+* reasoning query
+* coding request
+
+↓
+
+## Step 2 — Tokenization
+
+Prompt converted into input tokens.
+
+↓
+
+## Step 3 — Partial Transformer Execution
+
+Runtime begins executing DistilGPT2 layers incrementally.
+
+↓
+
+## Step 4 — Entropy Analysis
+
+After each layer:
+
+* compute token entropy
+* evaluate uncertainty
+
+↓
+
+## Step 5 — Adaptive Decision
+
+### Case A — Low Uncertainty
+
+* stop remaining layers
+* early exit triggered
+
+↓
+
+Generate local response
+
+OR
+
+### Case B — High Uncertainty
+
+* continue deeper layers
+
+↓
+
+If still uncertain:
+
+* escalate to OpenAI API
+
+↓
+
+Generate escalated response
+
+↓
+
+## Step 6 — Metrics Collection
+
+Track:
+
+* layers executed
+* skipped layers
+* latency
+* compute savings
+
+↓
+
+## Step 7 — Visualization Dashboard
+
+Display:
+
+* execution heatmap
+* entropy graph
+* inference statistics
+* routing decisions
+
+↓
+
+## Step 8 — Final Output
+
+Return:
+
+* generated answer
+* runtime explanation
+* performance metrics

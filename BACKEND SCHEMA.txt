@@ -1,0 +1,98 @@
+# Backend Schema
+
+## Modules
+
+### 1. app.py
+
+Main Streamlit entry point.
+
+Responsibilities:
+
+* UI rendering
+* user interaction
+* dashboard updates
+
+---
+
+### 2. model_runtime.py
+
+Core adaptive inference engine.
+
+Functions:
+
+* load model
+* execute layers
+* early exit logic
+* OpenAI routing
+
+---
+
+### 3. entropy.py
+
+Entropy utilities.
+
+Functions:
+
+* softmax
+* entropy calculation
+* uncertainty scoring
+
+---
+
+### 4. profiler.py
+
+Performance tracking.
+
+Functions:
+
+* latency measurement
+* FLOP estimation
+* profiler integration
+
+---
+
+### 5. visualization.py
+
+Charts and heatmaps.
+
+Functions:
+
+* layer heatmap
+* entropy graphs
+* metric displays
+
+---
+
+## Runtime Data Structure
+
+runtime_trace = {
+"executed_layers": [],
+"skipped_layers": [],
+"entropy_values": [],
+"latency_ms": 0,
+"exit_layer": 0,
+"routed_to_openai": False
+}
+
+---
+
+## API Schema
+
+### Local Inference Response
+
+{
+"output": "...",
+"exit_layer": 3,
+"entropy": 0.12,
+"latency": 842
+}
+
+---
+
+### Escalated Response
+
+{
+"output": "...",
+"routed_model": "gpt-4",
+"reason": "high uncertainty"
+}

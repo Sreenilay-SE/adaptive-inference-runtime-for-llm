@@ -1,0 +1,173 @@
+# Technical Requirements Document (TRD)
+
+## 1. System Overview
+
+The system dynamically controls transformer inference depth based on uncertainty signals collected during generation.
+
+The runtime:
+
+* executes layers incrementally
+* computes entropy after each layer
+* decides whether to continue or stop
+
+---
+
+## 2. Architecture
+
+### Components
+
+1. Streamlit Frontend
+2. Runtime Controller
+3. Transformer Execution Engine
+4. Entropy Analyzer
+5. Routing Manager
+6. Visualization Engine
+7. OpenAI Escalation Module
+
+---
+
+## 3. Model Selection
+
+Primary Local Model:
+
+* DistilGPT2
+
+Fallback Model:
+
+* OpenAI GPT API
+
+Reason:
+
+* DistilGPT2 is lightweight and easily instrumented
+* OpenAI API provides high-quality fallback
+
+---
+
+## 4. Runtime Flow
+
+Input Query
+→ Tokenization
+→ Incremental Layer Execution
+→ Entropy Computation
+→ Exit Decision
+→ Response Generation
+
+If uncertainty remains high:
+→ OpenAI Escalation
+
+---
+
+## 5. Entropy Computation
+
+After each layer:
+
+1. Obtain logits
+2. Apply softmax
+3. Compute token entropy
+
+Entropy Formula:
+H(p) = -Σ p(x) log p(x)
+
+Low entropy:
+
+* stable/confident prediction
+
+High entropy:
+
+* uncertain prediction
+
+---
+
+## 6. Early Exit Logic
+
+Exit Conditions:
+
+* entropy below threshold
+* stable entropy trend
+* max layer reached
+
+Pseudo Logic:
+
+for layer in transformer_layers:
+run layer
+compute entropy
+
+```
+if entropy < threshold:
+    exit early
+```
+
+---
+
+## 7. Routing Logic
+
+If:
+
+* entropy remains high
+* instability persists
+
+Then:
+
+* escalate to OpenAI API
+
+---
+
+## 8. Metrics Collection
+
+Track:
+
+* layers executed
+* layers skipped
+* inference latency
+* entropy values
+* FLOP estimates
+* memory usage
+
+---
+
+## 9. Visualization Requirements
+
+Dashboard must display:
+
+* layer heatmap
+* entropy graph
+* latency comparison
+* compute reduction
+* routing decisions
+
+---
+
+## 10. API Requirements
+
+OpenAI API:
+
+* secure API key storage
+* async request support
+* timeout handling
+
+---
+
+## 11. Performance Constraints
+
+Local inference:
+
+* under 3 seconds preferred
+
+Dashboard:
+
+* responsive updates
+
+Memory:
+
+* compatible with Colab/Kaggle GPU
+
+---
+
+## 12. Future Extensions
+
+Possible upgrades:
+
+* token-level routing
+* Mixture-of-Experts routing
+* dynamic KV-cache optimization
+* energy-aware inference

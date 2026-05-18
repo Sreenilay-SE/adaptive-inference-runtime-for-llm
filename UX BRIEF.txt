@@ -1,0 +1,117 @@
+# UI/UX Brief
+
+## Design Philosophy
+
+The UI should feel:
+
+* technical
+* futuristic
+* research-grade
+* clean and minimal
+
+Avoid:
+
+* cartoonish dashboards
+* cluttered visuals
+
+---
+
+## Main Layout
+
+### Left Panel
+
+User interaction:
+
+* prompt input
+* inference settings
+* entropy threshold slider
+* generate button
+
+---
+
+### Right Panel
+
+Real-time metrics:
+
+* layers used
+* layers skipped
+* latency
+* entropy
+* routing mode
+
+---
+
+## Main Visualization Area
+
+### Visualization 1 — Layer Execution Heatmap
+
+Show:
+
+* executed layers
+* skipped layers
+* inference depth
+
+---
+
+### Visualization 2 — Entropy Graph
+
+Line graph:
+
+* entropy vs layer number
+
+---
+
+### Visualization 3 — Runtime Comparison
+
+Compare:
+
+* full inference
+* adaptive inference
+
+---
+
+## Color Theme
+
+Use:
+
+* dark background
+* neon/cyberpunk accents
+* professional research-lab feel
+
+Suggested Colors:
+
+* black
+* dark gray
+* cyan
+* blue
+* purple
+
+---
+
+## User Experience Goals
+
+Users should instantly understand:
+
+* adaptive computation
+* reasoning depth allocation
+* compute savings
+
+---
+
+## Animation Ideas
+
+Optional:
+
+* layer activation animation
+* routing transitions
+* live metric updates
+
+---
+
+## Responsive Design
+
+Must work on:
+
+* laptops
+* projector screens
+* hackathon demo displays
